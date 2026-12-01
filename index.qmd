@@ -54,10 +54,18 @@ id <- "MFlgHdcAAAAJ"
 l <- get_profile(id)
 d <- get_publications(id)
 last <- arrange(d, desc(year))
+# get_publication_url() no longer works: Google Scholar serves a JS bot check
+# for per-publication pages. Link to the Scholar citation page instead.
+pub_url <- function(pubid) {
+  paste0(
+    "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=",
+    id, "&citation_for_view=", id, ":", pubid
+  )
+}
 last <- last[1:5, ]
-last$url <- sapply(last$pubid, \(x) get_publication_url(id, x))
+last$url <- pub_url(last$pubid)
 most <- d[1:3, ]
-most$url <- sapply(most$pubid, \(x) get_publication_url(id, x))
+most$url <- pub_url(most$pubid)
 ```
 
 ::::{.row}
@@ -92,7 +100,8 @@ I mainly develop packages for [R](https://www.r-project.org/) and extensions for
 #| label: r-packages
 #| output: asis
 ido <- order(pkgs$Package)
-fl <- list.files("img/hex", full.names = TRUE)
+fl <- file.path("img/hex", paste0(pkgs$Package[ido], ".png"))
+fl[!file.exists(fl)] <- "img/logo.png"
 for (i in seq_along(fl)) {
   cat(
     "![](",
@@ -128,15 +137,9 @@ for (i in seq_along(descr)) {
 
 see my [GitHub](https://github.com/schochastics) and [r-universe](https://schochastics.r-universe.dev) profiles for more details.
 
-[**Tutorials**]{.sec-head}
+[**Book**]{.sec-head}
 
-I have created a series of tutorials for network analysis:
-
-- [Network Visualization in R](https://schochastics.github.io/netVizR/)
-- [Basic Network Analysis in R](https://schochastics.github.io/netAnaR/)
-- [Tidy Network Analysis in R](https://schochastics.github.io/tidynetAnaR/)
-
-I am also an author of the book [R4SNA](https://schochastics.github.io/R4SNA/)
+I am an author of the book [R4SNA](https://schochastics.github.io/R4SNA/)
 
 # /sci/ ![](https://img.shields.io/badge/lifecycle-deprecated-9EEBCF)
 
